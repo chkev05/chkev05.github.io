@@ -1,509 +1,596 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kevin's Website</title>
-    <!-- ===== CSS Files ===== -->
+    <title>Kevin Chen · Software Engineer</title>
+    <meta name="description" content="Kevin Chen is a software engineer at APIblaze working on billing, authorization and request logging for an API and MCP gateway. University of Michigan, BS Computer Science.">
+    <meta property="og:title" content="Kevin Chen · Software Engineer">
+    <meta property="og:description" content="Software engineer at APIblaze. Billing, authorization and request logging for an API and MCP gateway.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chkev05.github.io/">
+    <meta property="og:image" content="https://chkev05.github.io/images/kevin.jpg">
+    <meta name="theme-color" content="#0b0d12">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%2322d3ee'%3EKC%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <style>
-        #mimi .play-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #15dceb;
-            color: #000;
-            padding: 10px 16px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            z-index: 999;
-        }
-    </style>
+
+    <!-- Set the saved theme and accent before the page paints, so there is no flash. -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+                var a = localStorage.getItem('accent');
+                if (a) document.documentElement.setAttribute('data-accent', a);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body>
-    <!-- ===== Master File Start ===== -->
+    <!-- Icons, used with <svg><use href="#i-name"/></svg> -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6.5L21 7"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h3.5l1.7 4.3-2.2 1.4a11.5 11.5 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4Z"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5-8.500 8.500M11 6H6.500A1.500 1.500 0 0 0 5 7.500v10A1.500 1.500 0 0 0 6.500 19h10a1.500 1.500 0 0 0 1.500-1.500V13"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5.500-5.500L19 12l-5.500 5.500"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13.500 3.500H7A1.500 1.500 0 0 0 5.500 5v14A1.500 1.500 0 0 0 7 20.500h10a1.500 1.500 0 0 0 1.500-1.500V8.500l-5-5Zm0 0v5h5M9 13h6m-6 3.500h6"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600 7 7m10 10 1.400 1.400M5.600 18.400 7 17m10-10 1.400-1.400M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-music" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0Zm10-2a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0Z"/></symbol>
+    </svg>
 
-    <!-- ===== Navigation Menu Start ===== -->
-    <aside class="sidebar">
-        <!-- Logo Section -->
-        <header class="logo">
-            <a href="#home">
-                <img src="images/logo.png" alt="Logo">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===== Navigation ===== -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a class="brand" href="#top" aria-label="Kevin Chen, back to top">
+                <span class="brand-mark">KC</span>
+                <span class="brand-name">Kevin Chen</span>
             </a>
-        </header>
 
-        <!-- Navigation Links -->
-        <ul class="nav">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#mimi">MiMi Content</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+            <nav class="nav-links" id="nav-links" aria-label="Sections">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
 
-        <!-- ===== Color Picker Start ===== -->
-        <div class="color-picker">
-            <!-- <label for="accentColor">Choose Accent Color:</label> -->
-            <input type="color" id="accentColor" name="accentColor" value="#15dceb">
-              <div class="color-icon-wrapper">
-                <label class="color-icon">⚙️</label>
-              </div>
-
-            <div id="colorPalette" class="color-palette hidden">
-                <div class="color-swatch" data-color="#ff0000" style="background:#ff0000"></div>
-                <div class="color-swatch" data-color="#00ff00" style="background:#00ff00"></div>
-                <div class="color-swatch" data-color="#3366ff" style="background:#3366ff"></div>
-                <div class="color-swatch" data-color="#15dceb" style="background:#15dceb"></div>
-                <div class="color-swatch" data-color="#ffa500" style="background:#ffa500"></div>
-                <div class="color-swatch" data-color="#a66bbe" style="background:#a66bbe"></div>
-                <div class="color-swatch" data-color="#ff6f61" style="background:#ff6f61"></div>
-                <div class="color-swatch" data-color="#87ceeb" style="background:#87ceeb"></div>
-                <div class="color-swatch" data-color="#98ff98" style="background:#98ff98"></div>
-                <div class="color-swatch" data-color="#ffd700" style="background:#ffd700"></div>
+            <div class="nav-tools">
+                <div class="accent-picker" role="group" aria-label="Accent color">
+                    <button class="swatch" data-accent="cyan" style="--sw:#22d3ee" aria-label="Cyan accent"></button>
+                    <button class="swatch" data-accent="violet" style="--sw:#a78bfa" aria-label="Violet accent"></button>
+                    <button class="swatch" data-accent="green" style="--sw:#34d399" aria-label="Green accent"></button>
+                    <button class="swatch" data-accent="amber" style="--sw:#fbbf24" aria-label="Amber accent"></button>
+                    <button class="swatch" data-accent="rose" style="--sw:#fb7185" aria-label="Rose accent"></button>
+                </div>
+                <button class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark theme">
+                    <svg class="icon-sun"><use href="#i-sun"/></svg>
+                    <svg class="icon-moon"><use href="#i-moon"/></svg>
+                </button>
+                <button class="icon-btn nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <svg><use href="#i-menu"/></svg>
+                </button>
             </div>
-
         </div>
-        <!-- ===== Color Picker End ===== -->
+    </header>
 
-        <!-- ===== Theme Picker Start ===== -->
-        <div class="theme">
-            <button class="theme-button" title="toggle dark mode">
-                <i class="fas fa-moon"></i>
+    <main id="main">
+        <!-- ===== Hero ===== -->
+        <section class="hero" id="top">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="status reveal">
+                        <span class="status-dot"></span>
+                        Software Engineer at <a href="https://apiblaze.com" target="_blank" rel="noopener">APIblaze</a>
+                    </p>
+                    <h1 class="reveal">Hi, I'm <span class="grad">Kevin Chen</span>.</h1>
+                    <p class="lede reveal">
+                        I build the backend of an API and MCP gateway: the billing that charges for every request,
+                        the authorization that decides who may make it, and the logs that show what happened.
+                    </p>
+                    <div class="hero-cta reveal">
+                        <a class="btn btn-primary" href="#projects">See my work <svg><use href="#i-arrow"/></svg></a>
+                        <a class="btn" href="Kevin_Chen_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg> Resume</a>
+                    </div>
+                    <div class="hero-social reveal">
+                        <a href="https://github.com/chkev05" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+                        <a href="https://www.linkedin.com/in/kevin-chen-127a64524643214213" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+                        <a href="mailto:chkev@umich.edu" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="hero-photo reveal">
+                    <div class="photo-frame">
+                        <img src="images/kevin.jpg" alt="Kevin Chen" width="360" height="360">
+                    </div>
+                    <div class="photo-chip chip-a"><span class="mono">TypeScript</span></div>
+                    <div class="photo-chip chip-b"><span class="mono">Cloudflare Workers</span></div>
+                    <div class="photo-chip chip-c"><span class="mono">C++</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="section" id="about">
+            <div class="container">
+                <p class="eyebrow reveal">01 · About</p>
+                <h2 class="reveal">Backend engineer who likes the hard, unglamorous parts.</h2>
+
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p>
+                            I'm a software engineer at <a href="https://apiblaze.com" target="_blank" rel="noopener">APIblaze</a>,
+                            a serverless gateway that puts API keys, OAuth sign-in, per-record authorization and rate limits
+                            in front of any backend with one command. I work across the whole product, from the edge workers
+                            that handle each request to the dashboard and the command-line tool.
+                        </p>
+                        <p>
+                            The work I enjoy most is the kind where being slightly wrong costs someone money or leaks
+                            someone's data: counting credits atomically, making a retry safe, checking that one customer
+                            can never read another's records. I like tracing a bug through every layer until I can say
+                            exactly why it happened.
+                        </p>
+                        <p>
+                            I graduated from the University of Michigan in December 2024 with a BS in Computer Science.
+                            While I was in school I also managed a restaurant for four years, and coached and played on
+                            Michigan's competitive League of Legends team.
+                        </p>
+                    </div>
+
+                    <div class="about-cards">
+                        <div class="card fact reveal">
+                            <p class="fact-label">Now</p>
+                            <p class="fact-value">Software Engineer, APIblaze</p>
+                        </div>
+                        <div class="card fact reveal">
+                            <p class="fact-label">Education</p>
+                            <p class="fact-value">BS Computer Science, University of Michigan</p>
+                        </div>
+                        <div class="card fact reveal">
+                            <p class="fact-label">Focus</p>
+                            <p class="fact-value">Billing, authorization, logging, security</p>
+                        </div>
+                        <div class="card fact reveal">
+                            <p class="fact-label">Outside work</p>
+                            <p class="fact-value">League of Legends, side projects in Go and Next.js</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Experience ===== -->
+        <section class="section" id="experience">
+            <div class="container">
+                <p class="eyebrow reveal">02 · Experience</p>
+                <h2 class="reveal">Where I've worked.</h2>
+
+                <ol class="timeline">
+                    <li class="job reveal">
+                        <div class="job-rail"><span class="job-dot is-current"></span></div>
+                        <div class="card job-card">
+                            <div class="job-head">
+                                <div>
+                                    <h3>Software Engineer</h3>
+                                    <p class="job-org"><a href="https://apiblaze.com" target="_blank" rel="noopener">APIblaze <svg><use href="#i-external"/></svg></a> · Birmingham, MI</p>
+                                </div>
+                                <p class="job-date mono">Jan 2026 – Present</p>
+                            </div>
+                            <p class="job-summary">
+                                APIblaze is a production multi-tenant API and MCP gateway on Cloudflare Workers. Every request
+                                runs through a 10-step proxy pipeline that handles API keys, OAuth sign-in, fine-grained
+                                authorization, rate limits and usage billing, managed from a Next.js dashboard.
+                            </p>
+                            <ul class="job-points">
+                                <li>
+                                    <strong>Credits and billing.</strong> Built the credits system: Stripe checkout with
+                                    idempotent webhook processing, atomic balance changes in Redis using Lua scripts, a
+                                    balance for each team with transfers between teams, usage analytics and invoices.
+                                </li>
+                                <li>
+                                    <strong>Request logs.</strong> Built request logging for the gateway on Cloudflare Durable
+                                    Objects and R2, with a live tail in the dashboard and a volume ceiling that drops rows
+                                    openly, with a count, instead of failing under a flood.
+                                </li>
+                                <li>
+                                    <strong>Authorization.</strong> Worked on relationship-based access control with OpenFGA:
+                                    a store for each tenant that repairs itself if it goes missing, and AI-generated
+                                    authorization models. Cut model generation from about 33 seconds to about 8 by having
+                                    the model write a compact DSL that is converted in code.
+                                </li>
+                                <li>
+                                    <strong>Security.</strong> Review the platform for security problems and fix what I find,
+                                    including access checks between customers, OAuth redirect validation and API key handling.
+                                </li>
+                                <li>
+                                    <strong>Developer tools.</strong> Contribute to the <span class="mono">apiblaze</span>
+                                    command-line tool, to <a href="https://mcpblaze.com" target="_blank" rel="noopener">MCPblaze</a>
+                                    (hosted MCP servers with OAuth for AI assistants), and to the product website.
+                                </li>
+                            </ul>
+                            <ul class="tags">
+                                <li>TypeScript</li><li>Next.js</li><li>Cloudflare Workers</li><li>Durable Objects</li>
+                                <li>KV · D1 · R2</li><li>Redis</li><li>Postgres</li><li>Stripe</li><li>OpenFGA</li><li>OAuth 2.1</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="job reveal">
+                        <div class="job-rail"><span class="job-dot"></span></div>
+                        <div class="card job-card">
+                            <div class="job-head">
+                                <div>
+                                    <h3>Full-Stack Software Engineer Intern</h3>
+                                    <p class="job-org">Up Cancer · Remote</p>
+                                </div>
+                                <p class="job-date mono">From Sep 2025</p>
+                            </div>
+                            <ul class="job-points">
+                                <li>
+                                    Built the core user profile features of a CRM in React and Node.js with Express.
+                                </li>
+                                <li>
+                                    Designed the API routes over DynamoDB that support user, family and team records, with
+                                    secure data flow between them.
+                                </li>
+                            </ul>
+                            <ul class="tags">
+                                <li>React</li><li>Node.js</li><li>Express</li><li>DynamoDB</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="job reveal">
+                        <div class="job-rail"><span class="job-dot"></span></div>
+                        <div class="card job-card">
+                            <div class="job-head">
+                                <div>
+                                    <h3>Software Engineer Intern</h3>
+                                    <p class="job-org">Technical Consulting and Research Inc · Remote</p>
+                                </div>
+                                <p class="job-date mono">From Sep 2024</p>
+                            </div>
+                            <ul class="job-points">
+                                <li>
+                                    Built full-stack web applications in Python, React, SQL and MongoDB with secure
+                                    authentication, role-based access control and single sign-on through Auth0.
+                                </li>
+                                <li>
+                                    Designed REST APIs and database schemas, working with leadership to deliver features
+                                    through design, development and testing.
+                                </li>
+                            </ul>
+                            <ul class="tags">
+                                <li>Python</li><li>React</li><li>SQL</li><li>MongoDB</li><li>Auth0</li><li>RBAC</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="job reveal">
+                        <div class="job-rail"><span class="job-dot"></span></div>
+                        <div class="card job-card">
+                            <div class="job-head">
+                                <div>
+                                    <h3>Restaurant Manager</h3>
+                                    <p class="job-org">Chan Garden · Ann Arbor, MI</p>
+                                </div>
+                                <p class="job-date mono">Jan 2020 – Apr 2024</p>
+                            </div>
+                            <ul class="job-points">
+                                <li>Directed kitchen and service staff to meet service targets and keep food quality and customer satisfaction high.</li>
+                                <li>Used Grubhub and DoorDash order data to find trends and adjust operations, which brought in more customers and more profit.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="card edu reveal">
+                    <div class="edu-mark" aria-hidden="true">M</div>
+                    <div class="edu-body">
+                        <div class="job-head">
+                            <div>
+                                <h3>University of Michigan</h3>
+                                <p class="job-org">BS Computer Science · College of Literature, Science, and the Arts</p>
+                            </div>
+                            <p class="job-date mono">Sep 2020 – Dec 2024</p>
+                        </div>
+                        <ul class="tags">
+                            <li>Operating Systems</li><li>Database Management Systems</li><li>Data Structures and Algorithms</li>
+                            <li>Artificial Intelligence</li><li>Computer Vision</li><li>Software Engineering</li>
+                            <li>Computer Organization</li><li>Human-Centered Software Design</li>
+                        </ul>
+                        <p class="edu-note">Michigan Esports: League of Legends competitive team, coach and player.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section class="section" id="projects">
+            <div class="container">
+                <p class="eyebrow reveal">03 · Projects</p>
+                <h2 class="reveal">Things I've built.</h2>
+
+                <div class="project-grid">
+                    <article class="card project project-wide reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Side project · Live</span>
+                            <a class="project-link" href="https://map-my-moments.vercel.app" target="_blank" rel="noopener" aria-label="Open MapMyMoments">
+                                <svg><use href="#i-external"/></svg>
+                            </a>
+                        </div>
+                        <h3>MapMyMoments</h3>
+                        <p>
+                            A map for finding things to do in a city. AI writes a guide of spots for any city once and
+                            caches it for everyone; you swipe to save or skip, and the feed learns which kinds of places
+                            you like. Built with two friends.
+                        </p>
+                        <ul class="tags">
+                            <li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Postgres</li><li>Leaflet</li><li>Gemini</li>
+                        </ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Machine learning</span>
+                        </div>
+                        <h3>League of Legends Match Predictor</h3>
+                        <p>
+                            A machine learning pipeline that predicts match outcomes from Riot API data, with features
+                            built from raw match JSON: recent form, champion win rates, KDA and CS per minute.
+                        </p>
+                        <ul class="tags"><li>Python</li><li>Pandas</li><li>Riot API</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Systems · Coursework</span>
+                        </div>
+                        <h3>Thread Library</h3>
+                        <p>
+                            A user-level threading library in C++ with mutexes and condition variables, built to behave
+                            correctly under interrupts arriving at any moment, the way a real operating system does.
+                        </p>
+                        <ul class="tags"><li>C++</li><li>Concurrency</li><li>Operating Systems</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Backend</span>
+                            <a class="project-link" href="https://github.com/chkev05/Go-Projects" target="_blank" rel="noopener" aria-label="Go projects on GitHub">
+                                <svg><use href="#i-github"/></svg>
+                            </a>
+                        </div>
+                        <h3>RSS Aggregator in Go</h3>
+                        <p>
+                            A REST service where users follow RSS feeds and a background scraper collects new posts.
+                            Postgres with type-safe queries from sqlc, and API-key authentication middleware. The same
+                            repository holds a small blockchain served over HTTP.
+                        </p>
+                        <ul class="tags"><li>Go</li><li>Postgres</li><li>sqlc</li><li>REST</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">AI · Team lead</span>
+                        </div>
+                        <h3>Meditation Chatbot</h3>
+                        <p>
+                            Led a team building a web app that helps people calm down after a stressful moment. Google
+                            Gemini writes a meditation for the user, Google Text-to-Speech reads it aloud, and the app
+                            pairs it with matching music and scenery.
+                        </p>
+                        <ul class="tags"><li>Python</li><li>JavaScript</li><li>Node.js</li><li>Gemini</li><li>Text-to-Speech</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Backend</span>
+                            <a class="project-link" href="https://github.com/chkev05/fetch-rewards" target="_blank" rel="noopener" aria-label="Receipt Processor on GitHub">
+                                <svg><use href="#i-github"/></svg>
+                            </a>
+                        </div>
+                        <h3>Receipt Processor</h3>
+                        <p>
+                            A web service that scores receipts against a set of points rules, written to a published
+                            API specification. Implemented twice, in Go and in Python, with tests and a Docker setup.
+                        </p>
+                        <ul class="tags"><li>Go</li><li>Python</li><li>Docker</li><li>REST</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Machine learning · Coursework</span>
+                        </div>
+                        <h3>Image Classification from Scratch</h3>
+                        <p>
+                            A two-layer neural network trained with stochastic gradient descent on CIFAR-10, followed by convolutional networks in PyTorch for Fashion-MNIST.
+                        </p>
+                        <ul class="tags"><li>Python</li><li>PyTorch</li><li>NumPy</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Real-time</span>
+                            <a class="project-link" href="https://github.com/chkev05/YapBot" target="_blank" rel="noopener" aria-label="YapBot on GitHub">
+                                <svg><use href="#i-github"/></svg>
+                            </a>
+                        </div>
+                        <h3>YapBot</h3>
+                        <p>
+                            A chatbot that answers in real time. The browser talks to an Express server over WebSockets,
+                            and each conversation gets its own Dialogflow session.
+                        </p>
+                        <ul class="tags"><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>Dialogflow</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Databases · Coursework</span>
+                        </div>
+                        <h3>Fakebook Database Application</h3>
+                        <p>
+                            A Java application that runs complex queries against a social-network schema in a relational
+                            database and shapes the results into structured output.
+                        </p>
+                        <ul class="tags"><li>Java</li><li>SQL</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Web · Live</span>
+                            <span class="project-links">
+                                <a class="project-link" href="https://github.com/chkev05/APIBlaze-Google-API" target="_blank" rel="noopener" aria-label="Gmail Sender on GitHub">
+                                    <svg><use href="#i-github"/></svg>
+                                </a>
+                                <a class="project-link" href="https://apiblaze-google.vercel.app" target="_blank" rel="noopener" aria-label="Open Gmail Sender">
+                                    <svg><use href="#i-external"/></svg>
+                                </a>
+                            </span>
+                        </div>
+                        <h3>Gmail Sender</h3>
+                        <p>
+                            Sign in with Google and send an email through the Gmail API. I built it as the coding
+                            challenge for APIblaze.
+                        </p>
+                        <ul class="tags"><li>JavaScript</li><li>Google OAuth</li><li>Gmail API</li></ul>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="project-top">
+                            <span class="project-kind mono">Web</span>
+                            <a class="project-link" href="https://github.com/chkev05/Uma_Web" target="_blank" rel="noopener" aria-label="Mambo on GitHub">
+                                <svg><use href="#i-github"/></svg>
+                            </a>
+                        </div>
+                        <h3>Mambo</h3>
+                        <p>
+                            A searchable Umamusume fan site built for the content creator JackieX, with fuzzy search
+                            over its content.
+                        </p>
+                        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Fuse.js</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Skills ===== -->
+        <section class="section" id="skills">
+            <div class="container">
+                <p class="eyebrow reveal">04 · Skills</p>
+                <h2 class="reveal">What I work with.</h2>
+
+                <div class="skills-grid">
+                    <div class="card skill reveal">
+                        <h3>Languages</h3>
+                        <ul class="tags">
+                            <li>TypeScript</li><li>JavaScript</li><li>C++ (to C++20)</li><li>C</li><li>Python</li><li>Go</li><li>Java</li><li>SQL</li><li>Lua</li>
+                        </ul>
+                    </div>
+                    <div class="card skill reveal">
+                        <h3>Backend and cloud</h3>
+                        <ul class="tags">
+                            <li>Cloudflare Workers</li><li>Durable Objects</li><li>KV · D1 · R2</li><li>Node.js</li><li>Express</li><li>Redis</li><li>Postgres</li><li>MongoDB</li><li>DynamoDB</li><li>Supabase</li><li>Vercel</li><li>Docker</li><li>Linux</li>
+                        </ul>
+                    </div>
+                    <div class="card skill reveal">
+                        <h3>Auth and payments</h3>
+                        <ul class="tags">
+                            <li>OAuth 2.1</li><li>JWT</li><li>OpenFGA</li><li>RBAC</li><li>Auth0</li><li>API keys</li><li>Stripe</li>
+                        </ul>
+                    </div>
+                    <div class="card skill reveal">
+                        <h3>Frontend</h3>
+                        <ul class="tags">
+                            <li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li>
+                        </ul>
+                    </div>
+                    <div class="card skill reveal">
+                        <h3>AI and ML</h3>
+                        <ul class="tags">
+                            <li>LLM APIs</li><li>MCP servers</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li>
+                        </ul>
+                    </div>
+                    <div class="card skill reveal">
+                        <h3>Practice</h3>
+                        <ul class="tags">
+                            <li>Git</li><li>Postman</li><li>Code review</li><li>Testing with Vitest</li><li>Load testing</li><li>Security review</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact ===== -->
+        <section class="section" id="contact">
+            <div class="container">
+                <p class="eyebrow reveal">05 · Contact</p>
+                <h2 class="reveal">Say hello.</h2>
+                <p class="section-lede reveal">A question, an idea, or just a hello. I read everything.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-list">
+                        <a class="card contact-item reveal" href="mailto:chkev@umich.edu">
+                            <span class="contact-icon"><svg><use href="#i-mail"/></svg></span>
+                            <span><span class="fact-label">Email</span><span class="contact-value">chkev@umich.edu</span></span>
+                        </a>
+                        <a class="card contact-item reveal" href="https://www.linkedin.com/in/kevin-chen-127a64524643214213" target="_blank" rel="noopener">
+                            <span class="contact-icon"><svg><use href="#i-linkedin"/></svg></span>
+                            <span><span class="fact-label">LinkedIn</span><span class="contact-value">Kevin Chen</span></span>
+                        </a>
+                        <a class="card contact-item reveal" href="https://github.com/chkev05" target="_blank" rel="noopener">
+                            <span class="contact-icon"><svg><use href="#i-github"/></svg></span>
+                            <span><span class="fact-label">GitHub</span><span class="contact-value">chkev05</span></span>
+                        </a>
+                    </div>
+
+                    <!-- No server behind this site: the form opens the visitor's email app with the message filled in. -->
+                    <form class="card contact-form reveal" id="contact-form">
+                        <label>
+                            <span>Your name</span>
+                            <input type="text" name="name" autocomplete="name" required>
+                        </label>
+                        <label>
+                            <span>Subject</span>
+                            <input type="text" name="subject" required>
+                        </label>
+                        <label>
+                            <span>Message</span>
+                            <textarea name="message" rows="6" required></textarea>
+                        </label>
+                        <button class="btn btn-primary" type="submit">Open in my email app <svg><use href="#i-arrow"/></svg></button>
+                        <p class="form-note">This opens your email app with the message ready to send.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Kevin Chen. Built by hand with HTML, CSS and a little JavaScript.</p>
+            <button class="mimi-btn" id="mimi-btn" aria-pressed="false" title="Mi Mi Mi">
+                <svg><use href="#i-music"/></svg><span id="mimi-label">Mi Mi Mi</span>
             </button>
         </div>
-        <!-- ===== Theme Picker Start ===== -->
+    </footer>
 
-
-    </aside>
-    <!-- ===== Navigation Menu End ===== -->
-
-    <!-- ===== Main Content Start ===== -->
-    <main>
-        <!-- Home Section Start -->
-        <section id="home">
-
-            <div class="homepage-wrapper">
-                <div class="homepage-content">
-                    <h1 class="homepage-name">Hi, I'm Kevin Chen</h1>
-                    <p class="homepage-intro">I'm a Software Engineer</p>
-                    <p class="homepage-bio">
-                        I’m a recent graduate from the University of Michigan, currently looking for my first Software Engineering job.
-                        I have experience in operating systems, databases, and full-stack web development, and I’m excited to connect with you all!
-                    </p>
-                    <a href="https://drive.google.com/file/d/1hxI-1bXSt4aOn-3JGef8YAI7oKfV3trU/view?usp=sharing" class="resume-button" target="_blank">View Resume</a>
-                </div>
-                <div class="homepage-image">
-                    <img id="swap-img" src="images/hello.png" alt="Kevin's picture" width="250" height="250">
-                </div>
-            </div>
-        </section>
-        <!-- Home Section End -->
-
-        <!-- About Me Section Start -->
-        <section id="about">
-            <div class="wrapper_aboutme">
-                <div class="aboutme-container"> <!-- Renamed from .container -->
-                    <h1 class="name">Hi, I'm Kevin Chen</h1>
-                    <p class="intro">I'm a Software Engineer</p>
-                    <p class="bio">
-                        I’m a recent graduate from the University of Michigan with a Bachelor's degree in Computer Science...
-                    </p>
-                    <!-- <a href="https://drive.google.com/file/d/..." class="resume-button" target="_blank">View Resume</a> -->
-                </div>
-
-                <div class="info-wrapper">
-                    <div class="info-layout">
-                        <div class="personal-info">
-                            <!-- contact details -->
-                            <p>Email: chkev@umich.edu</p>
-                            <p>Education: University of Michigan</p>
-                            <p>Phone: 734-757-5385</p>
-                            <p>Github: <a href="https://github.com/chkev05" target="_blank" rel="noopener noreferrer">github.com/chkev05</a></p>
-                            <p>Linkedin: <a href="https://www.linkedin.com/in/kevin-chen-127a64524643214213" target="_blank" rel="noopener noreferrer">linkedin.com/in/kevin-chen-127a64524643214213</a></p>
-                            <p>Majors: Computer Science</p>
-                            <p>Citizenship: United States</p>
-                            <p class="hire-me">
-                                <a href="mailto:flydonut420@gmail.com" class="hire-button">Hire Me</a>
-                            </p>
-                        </div>
-
-                        <div class="info-columns">
-                            <div class="education">
-                                <h2>Education</h2>
-                                <div class="school">
-                                    <h3>University of Michigan</h3>
-                                    <p>Bachelor of Science in Computer Science</p>
-                                    <p>Graduated: Dec 2024</p>
-                                    <ul>
-                                        <li>Relevant Coursework: Data Structures, Algorithms, Operating Systems, Databases, Web Development</li>
-                                        <li>GPA: 3.3/4.0</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <div class="experience">
-                                <h2>Experience</h2>
-                                <div class="job">
-                                    <h3>Software Engineer Intern</h3>
-                                    <p>Technical Consulting and Research Inc</p>
-                                    <p>September 2024 - Present</p>
-                                    <ul>
-                                        <li>Worked on a team to develop a web application using React and Node.js.</li>
-                                        <li>Implemented RESTful APIs for data retrieval and manipulation.</li>
-                                        <li>Collaborated with cross-functional teams to gather requirements and deliver solutions.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                </div>
-            </div>
-        </section>
-        <!-- About Me Section End -->
-
-        <!-- Portfolio Section Start -->
-        <section id="portfolio">
-
-            <div class="wrapper_projects">
-                <div class="projects-container">
-                    <h1 class="projects-title">Projects</h1>
-                    <div class="project-list">
-                        <!-- <div class="project-item">
-                            <i class="fas fa-globe project-icon"></i>
-                            <h2>Project 1: Web Application</h2>
-                            <p>A full-stack web application built with React and Node.js.</p>
-                            <div class="project-link-wrapper">
-                                <a href="" class="project-link-icon" target="_blank" title="View Project">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                            </div>
-                        </div> -->
-                    
-                    <div class="project-list">
-                        <div class="project-item">
-                            <div class="project-icon">
-                                <i class="fas fa-cogs"></i>
-                            </div>
-                            <h2>Thread Library | C++</h2>
-                            <p>
-                                Developed a multi-threaded C++ library, akin to the STL, with advanced capabilities for dynamic interrupt handling across asynchronous and synchronous events, bolstering the library’s resilience and faithfully simulating real-world OS behaviors.<br />
-                                Implemented robust locking mechanisms such as mutexes and condition variables for efficient resource management and synchronization.<br />
-                                Optimized library performance through meticulous design and rigorous testing, establishing a robust framework for concurrent programming tasks while optimizing CPU utilization for scalable, high-performance software.
-                            </p>
-                            <div class="project-link-wrapper">
-                                <a href="" class="project-link-icon" target="_blank" title="View Project">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-item">
-                        <div class="project-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h2>Fakebook SQL Database Application | Java, SQL</h2>
-                        <p>
-                            Developed a Java application to execute and manage SQL queries against a relational database, handling complex data retrieval and manipulation tasks from the provided Fakebook schema, and processing the results into well-structured formats.<br />
-                            Applied SQL best practices, using the DESC command to analyze table structures, optimize query performance, and ensure accurate data retrieval and manipulation across various data sets.
-                        </p>
-                        <div class="project-link-wrapper">
-                            <a href="" class="project-link-icon" target="_blank" title="View Project">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item">
-                        <div class="project-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h2>Meditation Chatbot | Python, Javascript, Node.js</h2>
-                        <p>
-                            Led a team in developing a full-stack web application using Python (backend) and JavaScript/Node.js (frontend) with HTML/CSS, designed to help users decompress from high-stress situations using personalized, AI-generated meditations.<br />
-                            Integrated Google Gemini and Google Text-to-Speech APIs to dynamically create voice calming meditation scripts, with automated pairing of music and scenery (e.g., ocean scenes with nature sounds).
-                        </p> 
-                        <div class="project-link-wrapper">
-                            <a href="" class="project-link-icon" target="_blank" title="View Project">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                        </div> 
-                    </div>
-
-                    <div class="project-item">
-                        <div class="project-icon">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <h2>Deep Learning Framework and Image Classification | Python</h2>
-                        <p>
-                            Developed a two-layer neural network on the CIFAR-10 dataset using Stochastic Gradient Descent (SGD), achieving competitive performance in image classification tasks.<br />
-                            Implemented Convolutional Neural Networks (CNNs) in PyTorch for Fashion-MNIST classification, demonstrating expertise in deep learning model development and evaluation.
-                        </p>
-                        <div class="project-link-wrapper">
-                            <a href="" class="project-link-icon" target="_blank" title="View Project">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                        </div> 
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Portfolio Section End -->
-
-        <section id="mimi">
-            <div class="mimi-wrapper">
-                <!-- Play music button -->
-                <button id="music-toggle" class="play-button" onclick="toggleMusic()">
-                    🎵 Play Music
-                </button>
-                <div class="mimi-container">
-                    <h1 class="mimi-title">Mi Mi Mi</h1>
-
-                    <div class="mimi-section-list">
-                        <!-- Intro -->
-                        <div class="mimi-card">
-                            <div class="mimi-icon">
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <h2>Who I Am</h2>
-                            <p>
-                                I'm Kevin — a creative developer who loves turning ideas into interactive web experiences. With a background in design and a passion for clean code, I bridge the gap between aesthetic and logic.
-                            </p>
-                        </div>
-
-                        <!-- Skills -->
-                        <div class="mimi-card">
-                            <div class="mimi-icon">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <h2>Skills</h2>
-                            <p>
-                                HTML, CSS, JavaScript, React, Node, Git, UI/UX Design, and more. Always exploring new ways to enhance creativity through code.
-                            </p>
-                        </div>
-
-                        <!-- Values or Goals -->
-                        <div class="mimi-card">
-                            <div class="mimi-icon">
-                                <i class="fas fa-heart"></i>
-                            </div>
-                            <h2>What Drives Me</h2>
-                            <p>
-                                I believe in meaningful design, intuitive interfaces, and building tools that empower people. I’m always striving to learn and grow, both personally and professionally.
-                            </p>
-                        </div>
-
-                        <!-- Contact -->
-                        <div class="mimi-card">
-                            <div class="mimi-icon">
-                                <i class="fas fa-paper-plane"></i>
-                            </div>
-                            <h2>Let’s Connect</h2>
-                            <p>
-                                Whether it's a project idea, a collaboration, or a quick hello — reach out anytime.
-                            </p>
-                            <div class="mimi-link-wrapper">
-                                <a href="#contact" class="mimi-link-icon" title="Connect with Me">
-                                    <i class="fas fa-envelope"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section Start -->
-        <section id="contact">
-            <div class="wrapper_connect">
-                <h1 class="connect-title">Connect with Me</h1>
-                <p class="connect-subtitle">
-                    Have a question or want to get in touch?
-                    <span class="connect-subtext">Feel free to reach out</span>
-                </p>
-
-                <div class="connect-options" style="margin-bottom: 40px;">
-                    <div class="connect-card">
-                        <i class="fas fa-phone"></i>
-                        <h3>Phone</h3>
-                        <p>734-757-5385</p>
-                    </div>
-                    <div class="connect-card">
-                        <i class="fas fa-envelope"></i>
-                        <h3>Email</h3>
-                        <p><a href="mailto:chkev@umich.edu">chkev@umich.edu</a></p>
-                    </div>
-                    <div class="connect-card">
-                        <i class="fab fa-linkedin"></i>
-                        <h3>LinkedIn</h3>
-                        <p><a href="https://linkedin.com/in/kevin-chen-127a64524643214213" target="_blank">/kevin-chen-127a64524643214213</a></p>
-                    </div>
-                </div>
-
-                <p class="connect-subtitle">
-                    Send me a message
-                    <br />
-                    <span class="connect-subtext">Let’s chat soon</span>
-                </p>
-
-                <form class="contact-form" action="#" method="POST" style="margin-bottom: 30px;">
-                    <input type="text" name="name" placeholder="Your Name" required />
-                    <input type="email" name="email" placeholder="Your Email" required />
-                    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
-                    <button type="submit">Send Message</button>
-                </form>
-
-                <div class="contact-info">
-                    <p>You can also reach me directly at 
-                        <a href="mailto:chkev@umich.edu">chkev@umich.edu</a>
-                    </p>
-                </div> 
-            </div>
-        </section>
-        <!-- Contact Section End -->
-
-        <!-- <footer>
-            <p>Created by Your Name</p>
-        </footer> -->
-    </main>
-    <!-- ===== Main Content End ===== -->
-
-    <script src="js/scripts.js"></script>
-    <!-- Hidden audio element -->
-    <audio id="bg-music" loop>
+    <audio id="bg-music" loop preload="none">
         <source src="Serebro- Mi Mi Mi (Lyrics Video) (mp3cut.net).mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
     </audio>
 
-    <script>
-        function createOrbs() {
-            if (document.body.classList.contains('party-mode')) {
-            ['orb1', 'orb2', 'orb3'].forEach(className => {
-                const orb = document.createElement('div');
-                orb.classList.add('floating-orb', className);
-                orb.style.left = Math.random() * window.innerWidth + 'px';
-                orb.style.top = Math.random() * window.innerHeight + 'px';
-                document.body.appendChild(orb);
-
-                setTimeout(() => orb.remove(), 15000); // Remove after 15s
-            });
-            }
-        }
-
-        setInterval(createOrbs, 3000);
-    </script>
-
-    <script>
-        const music = document.getElementById('bg-music');
-        const button = document.getElementById('music-toggle');
-        const body = document.body;
-
-        music.volume = 0.2;
-
-        // Function to create floating orbs for party mode
-        function createOrb(className) {
-            const orb = document.createElement('div');
-            orb.classList.add('floating-orb', className);
-            orb.style.left = Math.random() * window.innerWidth + 'px';
-            orb.style.top = Math.random() * window.innerHeight + 'px';
-            document.body.appendChild(orb);
-            setTimeout(() => orb.remove(), 15000);
-        }
-
-        // Continuously create orbs only if party mode is active
-        let orbInterval;
-        function startOrbs() {
-            orbInterval = setInterval(() => {
-            ['orb1', 'orb2', 'orb3'].forEach(className => createOrb(className));
-            }, 3000);
-        }
-        function stopOrbs() {
-            clearInterval(orbInterval);
-            document.querySelectorAll('.floating-orb').forEach(orb => orb.remove());
-        }
-
-        // Attempt to autoplay music on page load
-        function playMusic() {
-            music.play()
-            .then(() => {
-                // Autoplay succeeded, update button and start party mode
-                button.innerHTML = '⏸ Mi Mi Mi';
-                body.classList.add('party-mode');
-                startOrbs();
-            })
-            .catch(() => {
-                // Autoplay failed, button shows play and no party mode
-                button.innerHTML = '🎵 Play Music';
-                body.classList.remove('party-mode');
-                stopOrbs();
-            });
-        }
-
-        function pauseMusic() {
-            music.pause();
-            button.innerHTML = '🎵 Play Music';
-            body.classList.remove('party-mode');
-            stopOrbs();
-        }
-
-        // window.addEventListener('DOMContentLoaded', () => {
-        //     const isMimiPage = window.location.hash === '#mimi';
-
-        //     if (!isMimiPage) return; // Only run on mimi.html
-
-        //     music.play()
-        //     .then(() => {
-        //         // Autoplay succeeded, update button and start party mode
-        //         button.innerHTML = '⏸ Mi Mi Mi';
-        //         body.classList.add('party-mode');
-        //         startOrbs();
-        //     })
-        //     .catch(() => {
-        //         // Autoplay failed, button shows play and no party mode
-        //         button.innerHTML = '🎵 Play Music';
-        //         body.classList.remove('party-mode');
-        //         stopOrbs();
-        //     });
-        // });
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.location.hash === '#mimi') {
-                playMusic();
-            }
-            else {
-                pauseMusic();
-            }
-        });
-
-        window.addEventListener('hashchange', () => {
-            if (window.location.hash === '#mimi') {
-                playMusic();
-            }
-            else {
-                pauseMusic();
-            }
-        });
-
-        function toggleMusic() {
-            if (music.paused) {
-            music.play();
-            button.innerHTML = '⏸ Mi Mi Mi';
-            body.classList.add('party-mode');
-            startOrbs();
-            } else {
-            music.pause();
-            button.innerHTML = '🎵 Play Music';
-            body.classList.remove('party-mode');
-            stopOrbs();
-            }
-        }
-    </script>
-
-    <!-- ===== Master File End ===== -->
+    <script src="js/scripts.js"></script>
 </body>
 </html>

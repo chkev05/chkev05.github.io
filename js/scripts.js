@@ -1,178 +1,139 @@
-// document.addEventListener('DOMContentLoaded', function () {
-//     // Get all sections and navbar links
-//     const sections = document.querySelectorAll('section');
-//     const navLinks = document.querySelectorAll('nav ul li a');
+// Kevin Chen — personal site. No libraries.
 
-//     // Function to check if an element is in the viewport
-//     function checkVisibility() {
-//         sections.forEach(function (section) {
-//             const rect = section.getBoundingClientRect();
-//             const id = section.getAttribute('id');
-//             const link = document.querySelector(`nav ul li a[href="#${id}"]`);
+document.documentElement.classList.add('js');
 
-//             // If the section is visible in the viewport
-//             if (rect.top >= 0 && rect.top <= window.innerHeight) {
-//                 section.classList.add('is-visible'); // Add visibility class
-//                 link.classList.add('active'); // Highlight the active link
-//             } else {
-//                 section.classList.remove('is-visible'); // Remove visibility class
-//                 link.classList.remove('active'); // Remove active link highlight
-//             }
-//         });
-//     }
-
-//     // Call checkVisibility on scroll
-//     window.addEventListener('scroll', checkVisibility);
-
-//     // Initial check when the page loads to show sections already in view
-//     checkVisibility();
-// });
-document.addEventListener('DOMContentLoaded', function () {
-    // Function to show the section based on the current hash
-    function showSection() {
-        const sections = document.querySelectorAll('section');
-        const currentHash = window.location.hash; // Get the current URL hash
-
-        sections.forEach(function (section) {
-            // If the section's id matches the current URL hash, display it
-            if (`#${section.id}` === currentHash) {
-                section.style.display = 'block'; // Show the section
-            } else {
-                section.style.display = 'none'; // Hide the section
-            }
-        });
-    }
-
-    // When the URL hash changes, show the appropriate section
-    window.addEventListener('hashchange', showSection);
-
-    // Initial call to show the section based on the current URL hash
-    showSection();
-});
-
-
-window.onload = function () {
-  const img = document.getElementById("swap-img");
-  const images = ["/images/hello.png", "/images/cringe.jpg"];
-
-  if (!img) return; // ✅ Prevents crash if img not found
-
-  setTimeout(() => {
-    img.src = images[1];
-    img.width = 188;
-  }, 3000);
-};
-
-
-// Accent color picker functionality
 document.addEventListener('DOMContentLoaded', () => {
-  const gearIcon = document.querySelector('.color-icon');
-  const palette = document.getElementById('colorPalette');
+  const root = document.documentElement;
 
-  console.log("Gear icon:", gearIcon); // ✅ Debug: Should not be null
-  console.log("Palette:", palette);    // ✅ Debug: Should not be null
-
-  gearIcon.addEventListener('click', () => {
-    palette.classList.toggle('hidden');
+  // ----- Theme (light / dark), remembered between visits -----
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  palette.addEventListener('click', (e) => {
-    if (e.target.classList.contains('color-swatch')) {
-      const selectedColor = e.target.getAttribute('data-color');
+  // ----- Accent color, remembered between visits -----
+  const swatches = document.querySelectorAll('.swatch');
+  const markAccent = () => {
+    const current = root.getAttribute('data-accent') || 'cyan';
+    swatches.forEach((s) => s.classList.toggle('is-active', s.dataset.accent === current));
+  };
+  swatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      root.setAttribute('data-accent', swatch.dataset.accent);
+      try { localStorage.setItem('accent', swatch.dataset.accent); } catch (e) {}
+      markAccent();
+    });
+  });
+  markAccent();
 
-      // Update CSS variable --accent-color
-      document.documentElement.style.setProperty('--accent-color', selectedColor);
+  // ----- Navigation: border once scrolled, mobile menu, current section -----
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-      // Update --accent-color-rgb
-      const rgb = hexToRgb(selectedColor);
-      if (rgb) {
-        document.documentElement.style.setProperty('--accent-color-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
-      }
+  const burger = document.getElementById('nav-burger');
+  const links = document.getElementById('nav-links');
+  const closeMenu = () => {
+    links.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  };
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
-      const darkerShade = darkenColor(selectedColor, 0.2);
-      document.documentElement.style.setProperty('--accent-color-hover', darkerShade);
+  const navLinks = [...links.querySelectorAll('a')];
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
 
-      palette.classList.add('hidden');
-    }
+  if ('IntersectionObserver' in window) {
+    // A section counts as current while it crosses a band just below the nav bar.
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    sections.forEach((s) => spy.observe(s));
+
+    // ----- Reveal on scroll -----
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        reveal.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    document.querySelectorAll('.reveal').forEach((el) => {
+      // Stagger cards that sit side by side in a grid.
+      const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+      el.style.transitionDelay = Math.min(siblings.indexOf(el), 5) * 70 + 'ms';
+      reveal.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // ----- Contact form: no server, so hand the message to the visitor's email app -----
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const body = `${data.get('message')}\n\n${data.get('name')}`;
+    window.location.href =
+      'mailto:chkev@umich.edu' +
+      '?subject=' + encodeURIComponent(data.get('subject')) +
+      '&body=' + encodeURIComponent(body);
   });
 
-  // Close palette if clicking outside
-  document.addEventListener('click', (e) => {
-    if (!gearIcon.contains(e.target) && !palette.contains(e.target)) {
-      palette.classList.add('hidden');
-    }
-  });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Helper function for hex to rgb
-  function hexToRgb(hex) {
-    hex = hex.replace(/^#/, '');
-    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-    if (hex.length !== 6) return null;
+  // ----- Mi Mi Mi: music and floating lights, off until the button is pressed -----
+  const music = document.getElementById('bg-music');
+  const mimiBtn = document.getElementById('mimi-btn');
+  const mimiLabel = document.getElementById('mimi-label');
+  const orbColors = ['#22d3ee', '#a78bfa', '#fb7185', '#fbbf24', '#34d399'];
+  let orbTimer = null;
 
-    const bigint = parseInt(hex, 16);
-    return {
-      r: (bigint >> 16) & 255,
-      g: (bigint >> 8) & 255,
-      b: bigint & 255
-    };
-  }
+  const spawnOrb = () => {
+    const orb = document.createElement('div');
+    orb.className = 'party-orb';
+    orb.style.left = Math.random() * 100 + 'vw';
+    orb.style.top = Math.random() * 100 + 'vh';
+    orb.style.setProperty('--orb', orbColors[Math.floor(Math.random() * orbColors.length)]);
+    orb.style.setProperty('--dx', (Math.random() * 240 - 120) + 'px');
+    orb.style.setProperty('--dy', (Math.random() * 240 - 120) + 'px');
+    document.body.appendChild(orb);
+    orb.addEventListener('animationend', () => orb.remove());
+  };
 
-  // darken color function
-  function darkenColor(hex, percent) {
-    hex = hex.replace('#', '');
-    let num = parseInt(hex, 16);
+  const stopParty = () => {
+    music.pause();
+    clearInterval(orbTimer);
+    orbTimer = null;
+    document.querySelectorAll('.party-orb').forEach((o) => o.remove());
+    document.body.classList.remove('party-mode');
+    mimiBtn.setAttribute('aria-pressed', 'false');
+    mimiLabel.textContent = 'Mi Mi Mi';
+  };
 
-    let r = (num >> 16) & 0xFF;
-    let g = (num >> 8) & 0xFF;
-    let b = num & 0xFF;
+  const startParty = () => {
+    music.volume = 0.2;
+    music.play().then(() => {
+      document.body.classList.add('party-mode');
+      mimiBtn.setAttribute('aria-pressed', 'true');
+      mimiLabel.textContent = 'Stop';
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!still) orbTimer = setInterval(spawnOrb, 500);
+    }).catch(stopParty);
+  };
 
-    r = Math.max(0, Math.min(255, Math.floor(r * (1 - percent))));
-    g = Math.max(0, Math.min(255, Math.floor(g * (1 - percent))));
-    b = Math.max(0, Math.min(255, Math.floor(b * (1 - percent))));
-
-    return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-  }
-});
-
-
-
-// Function to toggle between light and dark mode
-function initThemeToggle() {
-  const themeButton = document.querySelector('.theme-button');
-  const icon = themeButton.querySelector('i');
-
-  if (!themeButton || !icon) return;
-
-  // Apply saved theme preference
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-mode');
-    document.body.classList.remove('dark-mode');
-    icon.classList.replace('fa-moon', 'fa-sun');
-  }
-  else {
-    document.body.classList.add('dark-mode');
-    document.body.classList.remove('light-mode');
-    icon.classList.replace('fa-sun', 'fa-moon');
-  }
-
-  // Toggle on button click
-  themeButton.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light-mode');
-    document.body.classList.toggle('dark-mode', !isLight);
-
-    icon.classList.toggle('fa-moon', !isLight);
-    icon.classList.toggle('fa-sun', isLight);
-
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  });
-}
-
-document.addEventListener('DOMContentLoaded', initThemeToggle);
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.location.hash) {
-    window.location.hash = '#home';
-  }
-  showSection(window.location.hash);
+  mimiBtn.addEventListener('click', () => (music.paused ? startParty() : stopParty()));
 });
